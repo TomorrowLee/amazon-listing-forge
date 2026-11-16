@@ -11,6 +11,7 @@
   <a href="SKILL.md">查看 Skill</a> ·
   <a href="examples/bath-brush-demo.md">看洗澡刷案例</a> ·
   <a href="templates/product-brief.md">复制产品资料模板</a> ·
+  <a href="references/ai-listing-optimization.md">查看 AI Listing 优化指南</a> ·
   <a href="#快速开始">快速开始</a>
 </p>
 
@@ -70,7 +71,9 @@ Long Handle Bath Brush with Hanging Loop, 1 Count
 git clone https://github.com/TomorrowLee/amazon-listing-forge.git
 ```
 
-将包含 `SKILL.md`、`agents/`、`references/`、`templates/`、`examples/` 和 `scripts/` 的整个 `amazon-listing-forge` 文件夹放进你的 Codex 用户技能目录 `~/.agents/skills/`，或项目内的 `.agents/skills/`。使用 `$amazon-listing-forge` 调用；未识别时重启 Codex。目录和调用方式见 [OpenAI 官方技能文档](https://learn.chatgpt.com/docs/build-skills)。
+将包含 `SKILL.md`、`agents/`、`references/`、`templates/`、`examples/` 和 `scripts/` 的整个 `amazon-listing-forge` 文件夹放进你的 Codex 用户技能目录 `~/.agents/skills/`，或项目内的 `.agents/skills/`。已安装旧版时请更新整个文件夹，尤其是 `agents/openai.yaml`；未识别时重启 Codex。目录和调用方式见 [OpenAI 官方技能文档](https://learn.chatgpt.com/docs/build-skills)。
+
+本 Skill 在 Codex 中关闭自动触发。要启动，请在你的消息里输入 `$amazon-listing-forge` 或选择对应 Skill，并说明任务。公开仓库仍可阅读和下载，这个设置控制启动方式。
 
 其他支持 Markdown Skill 的工具可按各自导入方式加载；本项目未逐一测试其他客户端。运行核心写作流程不需要 Python；仅可选检查工具需要 Python 3.9+，不需要第三方包。
 
@@ -94,19 +97,19 @@ git clone https://github.com/TomorrowLee/amazon-listing-forge.git
 ### 3. 只做你需要的那一部分
 
 ```text
-诊断这版 Listing：先指出最容易造成误购的三处，再给替换稿。
+用 $amazon-listing-forge 诊断这版 Listing：先指出最容易造成误购的三处，再给替换稿。
 ```
 
 ```text
-把这些脱敏退货原因转成 FAQ，并标出该补到哪条五点、哪张副图。
+用 $amazon-listing-forge 把这些脱敏退货原因转成 FAQ，并标出该补到哪条五点、哪张副图。
 ```
 
 ```text
-只输出七图需求：每张图回答一个问题，给构图、英文标题、证据和禁改项。
+用 $amazon-listing-forge 只输出七图需求：每张图回答一个问题，给构图、英文标题、证据和禁改项。
 ```
 
 ```text
-根据现有数据设计主图实验，明确主指标、观察条件和回滚标准。
+用 $amazon-listing-forge 根据现有数据设计主图实验，明确主指标、观察条件和回滚标准。
 ```
 
 ## 可选：发布前做一次结构检查
@@ -126,7 +129,7 @@ python scripts/check_listing.py your-listing.json --title-limit 75 --highlights-
 
 ## 把经验和规则分开
 
-项目采用通用 Listing 写作方法和公开资料，并于 **2026-11-10** 复核部分官方来源。洗澡刷案例独立虚构，不对应任何真实商品。
+项目采用通用 Listing 写作方法和公开资料，并于 **2026-11-16** 复核美国站相关官方来源。洗澡刷案例独立虚构，不对应任何真实商品。
 
 - 75 字符标题与 125 字符 Highlights 来源于官方公告，使用时仍核对站点和类目。
 - 卖家的触发词个案仅作复核线索，不做全站通用禁词表。
@@ -134,7 +137,7 @@ python scripts/check_listing.py your-listing.json --title-limit 75 --highlights-
 - FAQ 用于真实产品信息，不用于自问自答或伪造社区内容。
 - 主图标识、包装例外和图像真实性按适用官方要求判断。
 
-[查看公开来源、访问限制与适用范围](references/sources-and-policy.md)。项目不分发私有产品文件，不承诺转化率、排名或购物 AI 推荐结果，也不代表 Amazon 官方。
+[查看官方来源与适用范围](references/sources-and-policy.md)、[优化指南](references/ai-listing-optimization.md)和[单个 ASIN 检查与复测表](templates/listing-audit.md)。项目不分发私有产品文件，不承诺转化率、排名或购物 AI 推荐结果，也不代表 Amazon 官方。
 
 ## 项目导航
 
@@ -143,7 +146,7 @@ amazon-listing-forge/
 ├── SKILL.md                         技能入口
 ├── agents/openai.yaml               调用信息
 ├── references/                      文案、FAQ、图片、质检与来源
-├── templates/product-brief.md        产品资料模板
+├── templates/                        产品资料、单个 ASIN 检查与复测表
 ├── examples/                        虚构洗澡刷演示与检查输入
 ├── scripts/check_listing.py          离线结构检查
 ├── tests/                           检查工具测试

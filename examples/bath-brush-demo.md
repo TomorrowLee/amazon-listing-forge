@@ -21,9 +21,9 @@
 
 改写：`Long Handle Bath Brush with Hanging Loop, 1 Count`
 
-Highlights：`Long handle with hanging loop. Includes one bath brush. Rinse after use and hang to dry.`
+Highlights：`Rinse after use, then hang to dry using the loop.`
 
-完整演示稿见 [listing.json](listing.json)。其中最后一条五点用于展示“资料缺口”，不是可发布文案；补齐实际资料后再写对应卖点。
+商品名交代品类、结构和件数；Highlights 补充护理方式，避免重写一遍商品名。完整结构演示见 [listing.json](listing.json)。缺乏依据的尺寸、材质和触感在资料表里待确认，不作为第五条硬凑进文案。
 
 ## 问题如何落到页面
 
@@ -32,7 +32,7 @@ Highlights：`Long handle with hanging loop. Includes one bath brush. Rinse afte
 | 是什么结构 | 长柄，F01 | 标题、第一点、主图 |
 | 不用时怎么收纳 | 末端挂绳，F02 | Highlights、第二点、收纳图 |
 | 一份有几支 | 1 支，F03 | 标题、第三点、清单图 |
-| 使用后怎样处理 | 冲洗并晾干，F04 | 第四点、护理图 |
+| 使用后怎样处理 | 冲洗并悬挂晾干，F04 | Highlights、第四点、护理图 |
 | 刷毛软吗，适合我的皮肤吗 | 没有资料，U01/U02 | 列为待核实，不生成肯定承诺 |
 
 ## 图片需求示例
